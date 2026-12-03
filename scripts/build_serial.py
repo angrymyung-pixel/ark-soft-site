@@ -16,7 +16,12 @@ def build(now,out):
     key=base64.b64decode(os.environ['EDITION_KEY'],validate=True)
     edition=json.loads(SecretBox(key).decrypt((ROOT/'.release/edition.enc').read_bytes()))
     published=[];dest=out/'published';dest.mkdir()
+    schedule = {entry['id']: entry for entry in plan['episodes']}
     for e in edition:
+        entry = schedule[e['id']]
+        if not entry['ready']:
+            continue
+        e = {**e, 'releaseAt': entry['releaseAt']}
         if e['ready'] and datetime.fromisoformat(e['releaseAt'])<=now:
             if not e['html'].strip():raise ValueError('Empty manuscript')
             payload={k:e[k] for k in ['id','title','releaseAt','html']}

@@ -11,8 +11,8 @@ class ReleaseTests(unittest.TestCase):
             for p in (out/'published').glob('*.json'):
                 if p.name!='catalog.json':self.assertIn(p.stem,expected)
             self.assertNotIn('edition.enc',[p.name for p in out.rglob('*')])
-    def test_before_first(self):self.check('2026-12-24T23:59:59+09:00',[])
-    def test_first_midnight(self):self.check('2026-12-25T00:00:00+09:00',['1'])
+    def test_before_first(self):self.check('2026-12-23T23:59:59+09:00',[])
+    def test_first_midnight(self):self.check('2026-12-24T00:00:00+09:00',['1'])
     def test_second_midnight(self):self.check('2026-12-26T00:00:00+09:00',['1','2'])
     def test_third_midnight(self):self.check('2026-12-27T00:00:00+09:00',['1','2','3'])
     def test_new_year(self):self.check('2027-01-01T00:00:00+09:00',['1','2','3','4'])

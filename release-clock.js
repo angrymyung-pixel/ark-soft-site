@@ -1,6 +1,6 @@
-﻿const localTime = document.querySelector("#readerLocalTime");
+const localTime = document.querySelector("#readerLocalTime");
 if (localTime) {
-  const instant = localTime.previousElementSibling?.previousElementSibling?.dateTime;
+  const instant = localTime.parentElement.querySelector("time")?.dateTime;
   if (instant) {
     const formatter = new Intl.DateTimeFormat(undefined, {
       year: "numeric", month: "short", day: "numeric",

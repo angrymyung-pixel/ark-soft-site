@@ -60,3 +60,6 @@ body[data-route=ai] .sky{filter:brightness(1.16) saturate(.7)}
 body[data-route=ai]{--gold:#c6e4fb}
 body[data-route=ai] .orbit{outline-offset:20px}
 #content .clock{font:clamp(42px,8vw,70px) monospace;color:var(--gold);letter-spacing:-.04em;margin:22px 0 8px}
+
+#cinema [data-film="red-sea-logo"] img{content:url(assets/red-sea.svg);object-fit:contain;padding:6% 0 12%;box-sizing:border-box;background:radial-gradient(ellipse at center,#4a2019,#090609 75%)}
+#cinema [data-film="jihyun-office-complete"] img{object-position:center 29%}

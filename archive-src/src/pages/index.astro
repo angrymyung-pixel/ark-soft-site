@@ -27,13 +27,13 @@ const first=plan.episodes[0].releaseAt;
 <div class="intro"><small><b></b> SYSTEM ONLINE　 /　 ARK–01</small>
 <h1>메시아 프로젝트</h1>
 <p>퇴근 3초 전, 동수는 옆자리의 식은 커피를 보았다.</p>
-<div class="actions"><button class="primary" id="enter">퇴근 시간 정하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 01:30</button>
+<div class="actions"><button class="primary" id="enter">퇴근 시간 정하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 00:45</button>
 </div><button id="eye" aria-label="메시아와 대화하기">M E S S I A H　 /　 v0.1</button>
 <div class="foot"><small id="release">첫 공개　2026.12.24　00:00 KST</small><a href="#office">SCROLL　↓</a></div></section>
 <section id="reel">
 <figure id="screen"><img loading="lazy" src="assets/story-cover.jpg" alt=""/><button><small>▶　기록 재생</small><strong>메시아 프로젝트 예고편</strong></button></figure>
 <div id="channels"><small>MESSIAH　/　복구된 영상</small><h2>어떤 기록을 열어 볼까요?</h2>
-{['메시아 프로젝트 예고편','동수의 5분','적해의 전장'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{i===0?'01:30':i===1?'00:15':'00:10'}　▶</span></button>)}
+{['메시아 프로젝트 예고편','동수의 5분','적해의 전장'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{i===0?'00:45':i===1?'00:15':'00:10'}　▶</span></button>)}
 </div></section>
 <section id="office">
 <div class="heading"><h2>아크소프트, 야근 중</h2><small>GASAN　/　18:05</small></div>
@@ -46,8 +46,8 @@ const first=plan.episodes[0].releaseAt;
 <section id="records"><div class="heading"><h2>비공개 기록</h2><small>01　/　ARCHIVE</small></div>
 <div class="grid">{stills.map(([pic,name],i)=><button class="tile" data-still={i}><img loading="lazy" src={'assets/'+pic} alt=""/><small>FILE　0{i+1}</small><strong>{name}</strong><span>↗</span></button>)}</div>
 <div class="bar"><span id="hint">세 장면에 남은 시간을 따라가세요.</span><button id="secret" disabled>잠긴 기록　0 / 3</button></div></section>
-<section id="people"><div class="heading"><h2>아크소프트의 사람들</h2><small>02　/　PEOPLE</small></div>
-<div class="bar"><span id="chapter">인물을 선택해 그 사람의 하루를 따라가세요.</span><button id="resume" hidden></button></div><div class="cast">{people.map(([file,name,bio])=><button data-bio={bio}><img loading="lazy" src={'assets/portraits/'+file+'-v2-640.webp'} alt=""/>{name}</button>)}<button data-bio="은정과 나눈 하루"><img loading="lazy" src="assets/jihyun-office-complete.jpg" alt=""/>한지현</button></div></section>
+<section id="people"><div class="heading"><h2>아크소프트의 사람들</h2><a style="color:inherit" href="sheets.html">인물 시트 보기 ↗</a></div>
+<div class="bar"><span id="chapter">인물을 선택해 그 사람의 하루를 따라가세요.</span><button id="resume" hidden></button></div><div class="cast">{people.map(([file,name,bio])=><button data-bio={bio}><img loading="lazy" src={'assets/portraits/'+file+'-v2-640.webp'} alt=""/>{name}</button>)}<button data-bio="은정과 나눈 하루"><img loading="lazy" src="assets/portraits/jihyun-v2-640.webp" alt=""/>한지현</button></div></section>
 <section id="cinema"><div class="heading"><h2>상영관</h2><small>03　/　CINEMA</small></div>
 <div class="grid">{films.map(([file,name,pic,time])=><button class="tile" data-film={file}><img loading="lazy" src={'assets/'+pic+'.jpg'} alt=""/><small>▶　{time}</small><strong>{name}</strong></button>)}</div>
 <div class="bar"><button id="ost">♫　The Golden Question</button><a href="extras.html#gallery">원화 전체 보기 ↗</a></div></section>

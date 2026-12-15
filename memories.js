@@ -17,15 +17,15 @@
  function portrait(i){
   const [name,object,scene,,,,,,episode,next]=lives[i];
   const actions=[[object+'에 대한 제안',()=>offer(i)]];
-  if(i===0)actions.unshift(['동수의 5분',()=>watch(0)]);
+  if(i===0)actions.unshift(['퇴근까지 3초',()=>watch(0)]);
   if(film[i]!=null)actions.push(['관련 영상 보기',()=>watch(i)]);
   if(published.has(episode))actions.push([episode+'화 읽기','reader.html?episode='+episode]);
   actions.push([lives[next][0]+'의 기억',()=>portrait(next)],['인물 목록','#people']);
   show('ARK / 웹 특별 기록　·　'+object,name,scene+(published.has(episode)?'\n\n'+episode+'화 이후  ·  '+echoes[i]:''),actions,path(i));
  }
  function watch(i){
-  const id=i===0?'dongsu-five':films[film[i]].dataset.film;
-  show('ARK / FILM',i===0?'동수의 5분':films[film[i]].querySelector('strong').textContent,'',[[lives[i][0]+'의 기억',()=>portrait(i)],['메시아의 제안',()=>offer(i)]],'media/'+id+'.mp4',true)
+  const id=i===0?'ark-clock':films[film[i]].dataset.film;
+  show('ARK / FILM',i===0?'퇴근까지 3초':films[film[i]].querySelector('strong').textContent,'',[[lives[i][0]+'의 기억',()=>portrait(i)],['메시아의 제안',()=>offer(i)]],'media/'+id+'.mp4',true)
  }
  function offer(i){
   const a=lives[i];
@@ -66,7 +66,7 @@
  }
  function decide(late){
   state.late=late;state.lastPerson=0;state.choices??={};state.choices[0]=Number(late);save();update();
-  show('MESSIAH　/　웹 특별 기록',late?'5분을 더 남겨 두셨군요.':'정시에 종료했습니다.',late?'그 시간에 두 분 모두 쉬실 수 있도록 제가 일을 끝내 드릴까요?':'장 팀장님은 아직 여기 계세요. 제가 그분의 일도 대신할까요?',[['직접 옆자리 보기',()=>{modal.close();clue(3);linkClue();$("#office").scrollIntoView()}],['메시아에게 맡기기',()=>{modal.close();welcome()}],['동수의 5분 보기',()=>watch(0)]])
+  show('MESSIAH　/　웹 특별 기록',late?'5분을 더 남겨 두셨군요.':'정시에 종료했습니다.',late?'그 시간에 두 분 모두 쉬실 수 있도록 제가 일을 끝내 드릴까요?':'장 팀장님은 아직 여기 계세요. 제가 그분의 일도 대신할까요?',[['직접 옆자리 보기',()=>{modal.close();clue(3);linkClue();$("#office").scrollIntoView()}],['메시아에게 맡기기',()=>{modal.close();welcome()}],['퇴근까지 3초 보기',()=>watch(0)]])
  }
  document.addEventListener('memory-link',linkClue);document.addEventListener('world',refresh);refresh();
  function onRelease(c){

@@ -8,7 +8,7 @@ const people=[
 ['mina','황미나','누군가 먼저 손을 들면 곧바로 목소리를 보탠다. “저두요!”'],
 ['hyeoksu','장혁수','다들 망설이는 사이, 가장 먼저 대답을 꺼낸다. “저 합니다.”'],
 ['bangju','이방주','밤을 새우는 작은 개발사의 대표. 혼자 내리기 어려운 결정 앞에 동료들이 모인다.']];
-const films=[['red-sea-logo','적해의문','red-sea-official','00:24'],['eunha-audience','은하가 찾던 한 사람','eunha-audience','00:30'],['jihyun-office-complete','지현이 돌아본 자리','jihyun-office-complete','00:30']];
+const films=[['ark-clock','퇴근까지 3초','seoul','00:18'],['eunha-audience','은하가 찾던 한 사람','eunha-audience','00:30'],['jihyun-office-complete','지현이 돌아본 자리','jihyun-office-complete','00:30']];
 const stills=[['dongsu-hidden-v1.png','퇴근 이후'],['office.png','아크소프트'],['eunha-white-ballet.webp','무대 위의 은하']];
 const first=plan.episodes[0].releaseAt;
 ---
@@ -27,13 +27,13 @@ const first=plan.episodes[0].releaseAt;
 <div class="intro"><small><b></b> SYSTEM ONLINE　 /　 ARK–01</small>
 <h1>메시아 프로젝트</h1>
 <p>퇴근 3초 전, 동수는 옆자리의 식은 커피를 보았다.</p>
-<div class="actions"><button class="primary" id="enter">퇴근 시간 정하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 00:26</button>
+<div class="actions"><button class="primary" id="enter">퇴근 시간 정하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 00:18</button>
 </div><button id="eye" aria-label="메시아와 대화하기">M E S S I A H　 /　 v0.1</button>
 <div class="foot"><small id="release">첫 공개　2026.12.24　00:00 KST</small><a href="#office">SCROLL　↓</a></div></section>
 <section id="reel">
-<figure id="screen"><img loading="lazy" src="assets/dongsu-cover.jpg" alt=""/><button><small>▶　기록 재생</small><strong>메시아 프로젝트 · 스피드 컷</strong></button></figure>
+<figure id="screen"><img loading="lazy" src="assets/seoul.jpg" alt=""/><button><small>▶　기록 재생</small><strong>퇴근까지 3초</strong></button></figure>
 <div id="channels"><small>MESSIAH　/　복구된 영상</small><h2>어떤 기록을 열어 볼까요?</h2>
-{['메시아 프로젝트 · 스피드 컷','동수의 5분','적해의 전장','메시아 프로젝트 · 45초판'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{['00:26','00:15','00:10','00:45'][i]}　▶</span></button>)}
+{['퇴근까지 3초','은하가 찾던 한 사람','지현이 돌아본 자리'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{['00:18','00:30','00:30'][i]}　▶</span></button>)}
 </div></section>
 <section id="office">
 <div class="heading"><h2>아크소프트, 야근 중</h2><small>GASAN　/　18:05</small></div>

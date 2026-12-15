@@ -7,7 +7,7 @@ const music = document.querySelector("#heroMusic");
 const editions = document.querySelectorAll("[data-edition]");
 const artwork = {
   novel: ["messiah-eye-original.webp", "메시아의 눈 원화"],
-  gate: ["red-sea-official.jpg", "적해의 문 공식 로고"],
+  gate: ["seoul.jpg", "서울 전광판의 메시아"],
   score: ["eunha-ballet-complete.jpg", "은하의 무대 스틸"]
 };
 function selectEdition(key) {
@@ -18,9 +18,9 @@ function selectEdition(key) {
   feature.hidden = key === "novel";
   film.hidden = key !== "gate";
   music.hidden = key !== "score";
-  feature.querySelector(".edition-kind").textContent = key === "gate" ? "TITLE FILM" : "ORIGINAL SOUNDTRACK";
-  feature.querySelector("h2").textContent = key === "gate" ? "적해의 문" : "The Golden Question";
-  feature.querySelector(".edition-description").textContent = key === "gate" ? "아크소프트 사람들이 기다려 온 게임." : "메시아프로젝트의 음악을 감상하세요.";
+  feature.querySelector(".edition-kind").textContent = key === "gate" ? "TRAILER" : "ORIGINAL SOUNDTRACK";
+  feature.querySelector("h2").textContent = key === "gate" ? "퇴근까지 3초" : "The Golden Question";
+  feature.querySelector(".edition-description").textContent = key === "gate" ? "퇴근을 앞둔 아크소프트의 마지막 3초." : "메시아프로젝트의 음악을 감상하세요.";
   for (const button of editions) button.setAttribute("aria-pressed", String(button.dataset.edition === key));
 }
 for (const button of editions) {
@@ -31,7 +31,7 @@ for (const button of editions) {
   };
 }
 film.onclick = () => {
-  const choice = document.querySelector('[data-film="red-sea-logo"]');
+  const choice = document.querySelector('[data-film="ark-clock"]');
   choice.click();
   const player = document.querySelector("#screening-player");
   player.scrollIntoView({block:"center",behavior:"instant"});

@@ -63,3 +63,21 @@ body[data-route=ai] .orbit{outline-offset:20px}
 
 #cinema [data-film="red-sea-logo"] img{content:url(assets/red-sea.svg);object-fit:contain;padding:6% 0 12%;box-sizing:border-box;background:radial-gradient(ellipse at center,#4a2019,#090609 75%)}
 #cinema [data-film="jihyun-office-complete"] img{object-position:center 29%}
+
+#memory,#resume{color:var(--gold);padding:10px 0}
+#memory:not([hidden]){display:block;margin-top:8px}
+#people .bar{margin:0 0 22px;gap:12px}
+#people .visited img{outline:1px solid var(--gold);outline-offset:3px;filter:none}
+#people .cast button:last-child img{object-position:53% center}
+.intro p{max-width:30em;word-break:keep-all;line-height:1.65}
+@media(min-width:1001px){#people .cast{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:1000px){#people .cast{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.intro p{max-width:19em}.intro .actions{flex-wrap:wrap;gap:8px}.intro .actions>*{padding:12px;font-size:14px}#watch{margin-left:12px}}
+
+body:not([data-route=ai]) .sky :is(.orbit,#iris){visibility:hidden}
+body:not([data-route=ai]) .sky img{object-position:55% center;animation:none}
+@media(min-width:851px){
+body:not([data-route=ai]) .sky{left:12%;width:88%}
+body:not([data-route=ai]) .sky:after{background:linear-gradient(90deg,#04060a 0%,#04060add 17%,#04060a70 42%,transparent 65%),linear-gradient(#04060a80,transparent 32%,transparent 63%,#04060a)}
+}
+@media(max-width:850px){body:not([data-route=ai]) .sky img{object-position:59% center}}

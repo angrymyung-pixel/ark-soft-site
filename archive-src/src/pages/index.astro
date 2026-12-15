@@ -7,7 +7,7 @@ const people=[
 ['junwoo','최준우','모두가 결심한 순간, 준우는 묻는다. “그럼 뭐부터 해야 하죠?”'],
 ['mina','황미나','누군가 먼저 손을 들면 곧바로 목소리를 보탠다. “저두요!”'],
 ['hyeoksu','장혁수','다들 망설이는 사이, 가장 먼저 대답을 꺼낸다. “저 합니다.”'],
-['bangju','이 대표','밤을 새우는 작은 개발사의 대표. 혼자 내리기 어려운 결정 앞에 동료들이 모인다.']];
+['bangju','이방주','밤을 새우는 작은 개발사의 대표. 혼자 내리기 어려운 결정 앞에 동료들이 모인다.']];
 const films=[['red-sea-logo','적해의문','red-sea-official','00:24'],['eunha-audience','은하가 찾던 한 사람','eunha-audience','00:30'],['jihyun-office-complete','지현이 돌아본 자리','jihyun-office-complete','00:30']];
 const stills=[['dongsu-hidden-v1.png','퇴근 이후'],['office.png','아크소프트'],['eunha-white-ballet.webp','무대 위의 은하']];
 const first=plan.episodes[0].releaseAt;
@@ -16,24 +16,24 @@ const first=plan.episodes[0].releaseAt;
 <html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>메시아 프로젝트 — AI가 만든 천국을 벗어날 수 없다</title>
 <meta name="description" content="월급 루팡을 꿈꾸던 동수가 매크로를 켰다. 메시아 프로젝트 1부 연재와 아크소프트의 비밀 기록, 인물과 영상을 만나세요."/>
-<link rel="stylesheet" href="ark.css"/><script is:inline defer src="ark.js"></script><link rel="stylesheet" href="dual.css"/><script is:inline defer src="dual.js"></script><link rel="stylesheet" href="reel.css"/><script is:inline defer src="reel.js"></script></head>
+<link rel="stylesheet" href="ark.css"/><script is:inline defer src="ark.js"></script><link rel="stylesheet" href="dual.css"/><script is:inline defer src="dual.js"></script><link rel="stylesheet" href="reel.css"/><script is:inline defer src="reel.js"></script><script is:inline defer src="memories.js"></script></head>
 <body>
 <header><a href="./" class="brand"><svg viewBox="0 0 54 40" width="45" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 20Q27 -6 52 20Q27 46 2 20ZM27 0V40M0 20H54"/><circle cx="27" cy="20" r="11"/><circle cx="27" cy="20" r="5" fill="currentColor"/></svg>MESSIAH</a>
 <nav><a href="#office">사무실</a><a href="book.html">연재</a><a href="#records">기록실</a><a href="#people">인물</a><a href="#cinema">상영관</a></nav>
 <button id="sound" aria-pressed="false" aria-label="음악 켜기"><i></i><i></i><i></i><i></i><i></i><span>음악 끔</span></button>
 <button id="menu" aria-label="메뉴 열기">☰</button></header>
 <main><section class="hero">
-<div class="sky"><img src="assets/messiah-eye-original.webp" alt="별빛이 모여 형성한 메시아의 눈" fetchpriority="high"/><canvas id="iris" aria-hidden="true"></canvas><div class="orbit"><em>+</em><em>+</em></div></div>
+<div class="sky"><img src="assets/dongsu-cover.jpg" alt="노을이 드는 사무실에서 모니터를 바라보는 동수" fetchpriority="high"/><canvas id="iris" aria-hidden="true"></canvas><div class="orbit"><em>+</em><em>+</em></div></div>
 <div class="intro"><small><b></b> SYSTEM ONLINE　 /　 ARK–01</small>
 <h1>메시아 프로젝트</h1>
-<p>AI가 만든 천국을 벗어날 수 없다</p>
-<div class="actions"><button class="primary" id="enter">접속하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 00:58</button>
+<p>퇴근 3초 전, 동수는 옆자리의 식은 커피를 보았다.</p>
+<div class="actions"><button class="primary" id="enter">퇴근 시간 정하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 01:30</button>
 </div><button id="eye" aria-label="메시아와 대화하기">M E S S I A H　 /　 v0.1</button>
-<div class="foot"><small id="release">첫 공개　2026.12.24　00:00 KST</small><a href="#records">SCROLL　↓</a></div></section>
+<div class="foot"><small id="release">첫 공개　2026.12.24　00:00 KST</small><a href="#office">SCROLL　↓</a></div></section>
 <section id="reel">
-<figure id="screen"><img loading="lazy" src="assets/reel-full.webp" alt=""/><button><small>▶　기록 재생</small><strong>메시아 프로젝트 예고편</strong></button></figure>
+<figure id="screen"><img loading="lazy" src="assets/story-cover.jpg" alt=""/><button><small>▶　기록 재생</small><strong>메시아 프로젝트 예고편</strong></button></figure>
 <div id="channels"><small>MESSIAH　/　복구된 영상</small><h2>어떤 기록을 열어 볼까요?</h2>
-{['메시아 프로젝트 예고편','동수가 돌아본 순간','적해의 전장'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{i===0?'00:58':'00:10'}　▶</span></button>)}
+{['메시아 프로젝트 예고편','동수의 5분','적해의 전장'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{i===0?'01:30':i===1?'00:15':'00:10'}　▶</span></button>)}
 </div></section>
 <section id="office">
 <div class="heading"><h2>아크소프트, 야근 중</h2><small>GASAN　/　18:05</small></div>
@@ -41,13 +41,13 @@ const first=plan.episodes[0].releaseAt;
 {['창밖의 서울','화이트보드','모니터','커피잔','수첩'].map((name,i)=><button aria-label={name} data-spot={i}>{i+1}</button>)}</div>
 <div class="log"><small id="logtag">ARK　/　현장 기록</small><h2 id="object">남겨진 다섯 가지</h2>
 <p id="detail" aria-live="polite">사무실의 번호를 눌러 보세요. 같은 밤을 두 관리자가 다르게 기억합니다.</p>
-<button id="compare">메시아의 해석 보기 →</button></div></div>
+<button id="compare">메시아의 해석 보기 →</button><button id="memory" hidden></button></div></div>
 <div class="bar"><span id="found">단서　0 / 5</span><button id="ambient" aria-pressed="false">◖　사무실 소리 켜기</button><a href="gate.html">적해의문 접속 ↗</a></div></section>
 <section id="records"><div class="heading"><h2>비공개 기록</h2><small>01　/　ARCHIVE</small></div>
 <div class="grid">{stills.map(([pic,name],i)=><button class="tile" data-still={i}><img loading="lazy" src={'assets/'+pic} alt=""/><small>FILE　0{i+1}</small><strong>{name}</strong><span>↗</span></button>)}</div>
 <div class="bar"><span id="hint">세 장면에 남은 시간을 따라가세요.</span><button id="secret" disabled>잠긴 기록　0 / 3</button></div></section>
 <section id="people"><div class="heading"><h2>아크소프트의 사람들</h2><small>02　/　PEOPLE</small></div>
-<div class="cast">{people.map(([file,name,bio])=><button data-bio={bio}><img loading="lazy" src={'assets/portraits/'+file+'-v2-640.webp'} alt=""/>{name}</button>)}</div></section>
+<div class="bar"><span id="chapter">인물을 선택해 그 사람의 하루를 따라가세요.</span><button id="resume" hidden></button></div><div class="cast">{people.map(([file,name,bio])=><button data-bio={bio}><img loading="lazy" src={'assets/portraits/'+file+'-v2-640.webp'} alt=""/>{name}</button>)}<button data-bio="은정과 나눈 하루"><img loading="lazy" src="assets/jihyun-office-complete.jpg" alt=""/>한지현</button></div></section>
 <section id="cinema"><div class="heading"><h2>상영관</h2><small>03　/　CINEMA</small></div>
 <div class="grid">{films.map(([file,name,pic,time])=><button class="tile" data-film={file}><img loading="lazy" src={'assets/'+pic+'.jpg'} alt=""/><small>▶　{time}</small><strong>{name}</strong></button>)}</div>
 <div class="bar"><button id="ost">♫　The Golden Question</button><a href="extras.html#gallery">원화 전체 보기 ↗</a></div></section>

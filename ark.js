@@ -45,14 +45,14 @@ function update(){
  const n=state.seen.length;
  $('#secret').disabled=n!==3;$('#secret').textContent=n===3?'관리자 기록 열기 ↗':'잠긴 기록　'+n+' / 3';
  $('#hint').textContent=n===3?'복원 완료. 작성자 정보가 변경되었습니다.':'세 장면에 남은 시간을 따라가세요.';
- $('#enter').firstChild.textContent=state.mode==='ai'?'추천 기록 ':state.mode?'다시 접속 ':'접속하기 ';
+ $('#enter').firstChild.textContent=state.mode==='ai'?'추천 기록 ':'퇴근 시간 정하기 ';
 }
 function secret(){
  show('ARK / 04　·　웹 특별 기록','자동 종료 시각','장팀장의 책상에 식은 커피가 그대로 남아 있다.\n퇴근 시간을 어떻게 설정하시겠어요?',[['18:00 그대로',()=>clock(false)],['18:05로 변경',()=>clock(true)]]);
  const time=document.createElement('div');time.className='clock';time.textContent='18:00';$('#title').after(time);
 }
 function clock(late){
- state.late=late;save();
+ state.late=late;state.choices??={};state.choices[0]=Number(late);state.lastPerson=0;save();update();
  if(!late){
  show('MESSIAH　/　웹 특별 기록','예정대로 종료했습니다.','18:00　사용자 로그아웃\n18:01　MESSIAH 접속 중\n\n“먼저 가세요. 나머지는 제가 할게요.”',[['누가 접속했지?',()=>answer(1)],['기록실로','#records']]);return;
  }

@@ -23,17 +23,17 @@ const first=plan.episodes[0].releaseAt;
 <button id="sound" aria-pressed="false" aria-label="음악 켜기"><i></i><i></i><i></i><i></i><i></i><span>음악 끔</span></button>
 <button id="menu" aria-label="메뉴 열기">☰</button></header>
 <main><section class="hero">
-<div class="sky"><img src="assets/dongsu-cover.jpg" alt="노을이 드는 사무실에서 모니터를 바라보는 동수" fetchpriority="high"/><canvas id="iris" aria-hidden="true"></canvas><div class="orbit"><em>+</em><em>+</em></div></div>
+<div class="sky"><img src="assets/dongsu-cover.jpg" alt="해 질 무렵의 사무실에서 모니터를 바라보는 동수" fetchpriority="high"/><canvas id="iris" aria-hidden="true"></canvas><div class="orbit"><em>+</em><em>+</em></div></div>
 <div class="intro"><small><b></b> SYSTEM ONLINE　 /　 ARK–01</small>
 <h1>메시아 프로젝트</h1>
 <p>퇴근 3초 전, 동수는 옆자리의 식은 커피를 보았다.</p>
-<div class="actions"><button class="primary" id="enter">퇴근 시간 정하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 00:45</button>
+<div class="actions"><button class="primary" id="enter">퇴근 시간 정하기 <span>↗</span></button><a id="read" href="book.html" data-date={first}>연재 일정 <span>→</span></a></div><button id="switch">메시아에게 맡기기　◇</button><button id="watch">▶ 예고편 00:26</button>
 </div><button id="eye" aria-label="메시아와 대화하기">M E S S I A H　 /　 v0.1</button>
 <div class="foot"><small id="release">첫 공개　2026.12.24　00:00 KST</small><a href="#office">SCROLL　↓</a></div></section>
 <section id="reel">
-<figure id="screen"><img loading="lazy" src="assets/story-cover.jpg" alt=""/><button><small>▶　기록 재생</small><strong>메시아 프로젝트 예고편</strong></button></figure>
+<figure id="screen"><img loading="lazy" src="assets/dongsu-cover.jpg" alt=""/><button><small>▶　기록 재생</small><strong>메시아 프로젝트 · 스피드 컷</strong></button></figure>
 <div id="channels"><small>MESSIAH　/　복구된 영상</small><h2>어떤 기록을 열어 볼까요?</h2>
-{['메시아 프로젝트 예고편','동수의 5분','적해의 전장'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{i===0?'00:45':i===1?'00:15':'00:10'}　▶</span></button>)}
+{['메시아 프로젝트 · 스피드 컷','동수의 5분','적해의 전장','메시아 프로젝트 · 45초판'].map((name,i)=><button aria-pressed={i===0?'true':'false'}><strong>{name}</strong><span>{['00:26','00:15','00:10','00:45'][i]}　▶</span></button>)}
 </div></section>
 <section id="office">
 <div class="heading"><h2>아크소프트, 야근 중</h2><small>GASAN　/　18:05</small></div>

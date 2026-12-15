@@ -17,15 +17,15 @@
  function portrait(i){
   const [name,object,scene,,,,,,episode,next]=lives[i];
   const actions=[[object+'에 대한 제안',()=>offer(i)]];
-  if(i===0)actions.unshift(['퇴근까지 3초',()=>watch(0)]);
+  if(i===0)actions.unshift(['허용',()=>watch(0)]);
   if(film[i]!=null)actions.push(['관련 영상 보기',()=>watch(i)]);
   if(published.has(episode))actions.push([episode+'화 읽기','reader.html?episode='+episode]);
   actions.push([lives[next][0]+'의 기억',()=>portrait(next)],['인물 목록','#people']);
   show('ARK / 웹 특별 기록　·　'+object,name,scene+(published.has(episode)?'\n\n'+episode+'화 이후  ·  '+echoes[i]:''),actions,path(i));
  }
  function watch(i){
-  const id=i===0?'ark-clock':films[film[i]].dataset.film;
-  show('ARK / FILM',i===0?'퇴근까지 3초':films[film[i]].querySelector('strong').textContent,'',[[lives[i][0]+'의 기억',()=>portrait(i)],['메시아의 제안',()=>offer(i)]],'media/'+id+'.mp4',true)
+  const id=i===0?'ark-permission':films[film[i]].dataset.film;
+  show('ARK / FILM',i===0?'메시아 프로젝트 · 허용':films[film[i]].querySelector('strong').textContent,'',[[lives[i][0]+'의 기억',()=>portrait(i)],['메시아의 제안',()=>offer(i)]],'media/'+id+'.mp4',true)
  }
  function offer(i){
   const a=lives[i];

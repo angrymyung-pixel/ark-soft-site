@@ -19,8 +19,8 @@ function selectEdition(key) {
   film.hidden = key !== "gate";
   music.hidden = key !== "score";
   feature.querySelector(".edition-kind").textContent = key === "gate" ? "TRAILER" : "ORIGINAL SOUNDTRACK";
-  feature.querySelector("h2").textContent = key === "gate" ? "퇴근까지 3초" : "The Golden Question";
-  feature.querySelector(".edition-description").textContent = key === "gate" ? "퇴근을 앞둔 아크소프트의 마지막 3초." : "메시아프로젝트의 음악을 감상하세요.";
+  feature.querySelector("h2").textContent = key === "gate" ? "메시아 프로젝트 · 허용" : "The Golden Question";
+  feature.querySelector(".edition-description").textContent = key === "gate" ? "동수가 허용한 건 어디까지였을까?" : "메시아프로젝트의 음악을 감상하세요.";
   for (const button of editions) button.setAttribute("aria-pressed", String(button.dataset.edition === key));
 }
 for (const button of editions) {
@@ -31,7 +31,7 @@ for (const button of editions) {
   };
 }
 film.onclick = () => {
-  const choice = document.querySelector('[data-film="ark-clock"]');
+  const choice = document.querySelector('[data-film="ark-permission"]');
   choice.click();
   const player = document.querySelector("#screening-player");
   player.scrollIntoView({block:"center",behavior:"instant"});
